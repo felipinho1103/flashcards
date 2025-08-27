@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards - Matérias Escolares</title>
+
+    <style>
+        /* Definições globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            padding: 20px;
+            background-image: linear-gradient(135deg, #9B59B6, #2980B9); /* Gradiente vibrante */
+        }
+
+        /* Container centralizado */
+        #container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            justify-content: center;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* Cartão de Flashcard */
+        .cartao {
+            background-color: #2C3E50; /* Cor de fundo sóbria e moderna */
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 300px;
+        }
+
+        /* Hover para efeito de elevação */
+        .cartao:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Título do cartão */
+        .cartao__titulo {
+            font-size: 1.6rem;
+            color: #F39C12; /* Cor vibrante para o título */
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        /* Pergunta */
+        .cartao__pergunta p {
+            font-size: 1.2rem;
+            color: #BDC3C7; /* Cor mais suave para o texto da pergunta */
+            margin-bottom: 15px;
+        }
+
+        /* Resposta */
+        .cartao__resposta {
+            display: none;
+            font-size: 1rem;
+            color: #ECF0F1;  /* Cor mais clara para a resposta */
+            background-color: #34495E;  /* Fundo mais escuro para resposta */
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+
+        /* Botão de interação */
+        .cartao__botao {
+            padding: 10px 20px;
+            background-color: #E74C3C; /* Cor vibrante para o botão */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .cartao__botao:hover {
+            background-color: #C0392B; /* Efeito de hover com tom mais escuro */
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #BDC3C7; /* Cor de texto suave para o rodapé */
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section id="container">
+            <!-- Flashcards -->
+            <article class="cartao">
+                <div class="cartao__conteudo">
+                    <h3 class="cartao__titulo">Matemática</h3>
+                    <div class="cartao__pergunta">
+                        <p><strong>Qual é a fórmula de Bhaskara?</strong></p>
+                    </div>
+                    <div class="cartao__resposta">
+                        <p>A fórmula de Bhaskara é: x = (-b ± √(b² - 4ac)) / 2a.</p>
+                    </div>
+                    <button class="cartao__botao" onclick="mostrarResposta(this)">Mostrar Resposta</button>
+                </div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao__conteudo">
+                    <h3 class="cartao__titulo">Geografia</h3>
+                    <div class="cartao__pergunta">
+                        <p><strong>Qual é a capital do Brasil?</strong></p>
+                    </div>
+                    <div class="cartao__resposta">
+                        <p>A capital do Brasil é Brasília, inaugurada em 1960.</p>
+                    </div>
+                    <button class="cartao__botao" onclick="mostrarResposta(this)">Mostrar Resposta</button>
+                </div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao__conteudo">
+                    <h3 class="cartao__titulo">História</h3>
+                    <div class="cartao__pergunta">
+                        <p><strong>Quem foi o Imperador do Brasil?</strong></p>
+                    </div>
+                    <div class="cartao__resposta">
+                        <p>Dom Pedro II foi o último Imperador do Brasil, governando de 1831 até a Proclamação da República, em 1889.</p>
+                    </div>
+                    <button class="cartao__botao" onclick="mostrarResposta(this)">Mostrar Resposta</button>
+                </div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao__conteudo">
+                    <h3 class="cartao__titulo">Física</h3>
+                    <div class="cartao__pergunta">
+                        <p><strong>Qual é a fórmula da Lei da Gravitação Universal?</strong></p>
+                    </div>
+                    <div class="cartao__resposta">
+                        <p>A fórmula é: F = G * (m1 * m2) / r², onde G é a constante gravitacional.</p>
+                    </div>
+                    <button class="cartao__botao" onclick="mostrarResposta(this)">Mostrar Resposta</button>
+                </div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao__conteudo">
+                    <h3 class="cartao__titulo">Química</h3>
+                    <div class="cartao__pergunta">
+                        <p><strong>O que é a tabela periódica?</strong></p>
+                    </div>
+                    <div class="cartao__resposta">
+                        <p>A tabela periódica organiza os elementos químicos de acordo com suas propriedades e suas massas atômicas.</p>
+                    </div>
+                    <button class="cartao__botao" onclick="mostrarResposta(this)">Mostrar Resposta</button>
+                </div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao__conteudo">
+                    <h3 class="cartao__titulo">Biologia</h3>
+                    <div class="cartao__pergunta">
+                        <p><strong>O que é fotossíntese?</strong></p>
+                    </div>
+                    <div class="cartao__resposta">
+                        <p>A fotossíntese é o processo pelo qual as plantas transformam luz solar, água e dióxido de carbono em glicose e oxigênio.</p>
+                    </div>
+                    <button class="cartao__botao" onclick="mostrarResposta(this)">Mostrar Resposta</button>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>Projeto desenvolvido pelo Felipe, sem fins lucrativos</p>
+    </footer>
+
+    <script>
+        function mostrarResposta(button) {
+            const resposta = button.previousElementSibling;
+            resposta.style.display = resposta.style.display === 'block' ? 'none' : 'block';
+        }
+    </script>
+</body>
+</html>
